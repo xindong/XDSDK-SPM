@@ -1,8 +1,8 @@
 // swift-tools-version: 5.9
 import PackageDescription
 
-let version = "7.12.0"
-let baseURL = "https://xdsdk-public.oss-cn-beijing.aliyuncs.com/pkg/iOS/SPM/7.12.0"
+let version = "7.12.1"
+let baseURL = "https://xdsdk-public.oss-cn-beijing.aliyuncs.com/pkg/iOS/SPM/7.12.1"
 
 let package = Package(
     name: "XDSDKBinary",
@@ -10,9 +10,11 @@ let package = Package(
         .iOS(.v13)
     ],
     products: [
-        .library(name: "XDSDKCN", targets: ["XDCommonSDK", "XDAccountSDK", "XDTapSDK4WrapperSDK", "XDCNWrapper", "XDPaymentSDK"]),
-        .library(name: "XDSDKGlobal", targets: ["XDCommonSDK", "XDAccountSDK", "XDTapSDK4WrapperSDK", "XDGlobalWrapper", "XDPaymentSDK"]),
-        .library(name: "XDSDKGlobalCrashlytics", targets: ["XDCommonSDK", "XDAccountSDK", "XDTapSDK4WrapperSDK", "XDGlobalWrapperCrashlytics", "XDPaymentSDK"]),
+        .library(name: "XDSDKCN", targets: ["XDCommonSDK", "XDAccountSDK", "XDCNWrapper", "XDPaymentSDK"]),
+        .library(name: "XDSDKGlobal", targets: ["XDCommonSDK", "XDAccountSDK", "XDGlobalWrapper", "XDPaymentSDK"]),
+        .library(name: "XDSDKGlobalCrashlytics", targets: ["XDCommonSDK", "XDAccountSDK", "XDGlobalWrapperCrashlytics", "XDPaymentSDK"]),
+        .library(name: "XDSDKTap", targets: ["XDCommonSDK", "XDAccountSDK", "XDTapSDK4WrapperSDK"]),
+        .library(name: "XDSDKTapPlus", targets: ["XDCommonSDK", "XDAccountSDK", "XDTapSDK4WrapperSDKPlus"]),
         .library(name: "XDSDKDouYinGame", targets: ["XDCommonSDK", "XDDouyinGameWrapperSDK", "UnionOpenPlatformCore", "UnionOpenPlatformDataLink"]),
     ],
     targets: [
@@ -57,6 +59,11 @@ let package = Package(
             checksum: checksum("XDTapSDK4WrapperSDK.xcframework.zip")
         ),
         .binaryTarget(
+            name: "XDTapSDK4WrapperSDKPlus",
+            url: "\(baseURL)/XDTapSDK4WrapperSDKPlus.xcframework.zip",
+            checksum: checksum("XDTapSDK4WrapperSDKPlus.xcframework.zip")
+        ),
+        .binaryTarget(
             name: "UnionOpenPlatformCore",
             url: "\(baseURL)/UnionOpenPlatformCore.xcframework.zip",
             checksum: checksum("UnionOpenPlatformCore.xcframework.zip")
@@ -71,16 +78,17 @@ let package = Package(
 
 private func checksum(_ fileName: String) -> String {
     let checksums: [String: String] = [
-        "XDCommonSDK.xcframework.zip": "aa760083354abceeb036a44be1eef7510c9ab1f15656c8bd90f792b07c84df77",
-        "XDAccountSDK.xcframework.zip": "6377f1a540880d3d24bf05dc1e518ddbd8f714d620c34a402ba73709387af2fe",
-        "XDPaymentSDK.xcframework.zip": "baf7ad103a36b306d0e4e01a52195b693a7d93b66483c74548b0deb956282fd7",
-        "XDDouyinGameWrapperSDK.xcframework.zip": "6bd3ba02091ae07943fda7b46fd9211f0d3458e36b17a2fc50eba934178c3add",
-        "XDCNWrapper.xcframework.zip": "227762604787cabe2e3c855030ed7717ed1f0286f7dd32c17ae821f670fcf116",
-        "XDGlobalWrapper.xcframework.zip": "f3a7c1ab5da5eebff87723c507f382541acf85d54232d5cfc416484f728c3d1a",
-        "XDGlobalWrapperCrashlytics.xcframework.zip": "7f9b907ed5d79ea04ddb816f0409de434da6a4dea88e52b0fb1c9566b464b704",
-        "XDTapSDK4WrapperSDK.xcframework.zip": "dede0ef43b7ac16de34d0d22af142820243b10256cdc4bcae62606fd005d3a17",
-        "UnionOpenPlatformCore.xcframework.zip": "128a8b16b241f0af76cf9b7da0ee213d8e0e0443d31d6be7c9ae5bf29a543a70",
-        "UnionOpenPlatformDataLink.xcframework.zip": "61ea6f91be1ef6c54af387a87f921d00957270df89b24c350cb3177520a51fda",
+        "XDCommonSDK.xcframework.zip": "590a470d24052c891eaddc4825e4c8d5e48117eea37a25d0bad69a74dd8a6179",
+        "XDAccountSDK.xcframework.zip": "484440c8368a7f9be3506686aff794400e4391daf276cae988091880d0d6677b",
+        "XDPaymentSDK.xcframework.zip": "aab17e3c0868b23aa67036eaa4683c935ea8a0db1b8dbcfa8f0841a7cf418651",
+        "XDDouyinGameWrapperSDK.xcframework.zip": "57cef9998f3d1aa1d6fe9425b7e5a3e1e24588e0f79c0b5d3c95831aadc2f35c",
+        "XDCNWrapper.xcframework.zip": "06633f09dc565516614f5ba2b5d2583136a09f45a96c68578f00f03b2462cad5",
+        "XDGlobalWrapper.xcframework.zip": "519416700a856f0ef6b3bf265fe8b6ab92103d1c1ad67751286905bbb001395b",
+        "XDGlobalWrapperCrashlytics.xcframework.zip": "93ec5147644cd38145579b24c6481e9ad983849c343c86b41b77801ab470ce66",
+        "XDTapSDK4WrapperSDK.xcframework.zip": "4fbfe6bd29c8546e6576bb39ea2e6372735df5d72fe207f82b52205d7dcddb1e",
+        "XDTapSDK4WrapperSDKPlus.xcframework.zip": "958ef9dcb812f7330d67c336667277a62877d05a72ca9f34eecfadc68047d1f4",
+        "UnionOpenPlatformCore.xcframework.zip": "64cc11b775099d702b3eb71686c363bc6ab517f5c8a8d28230251c020e891506",
+        "UnionOpenPlatformDataLink.xcframework.zip": "1acf24c4cff3cb9fec7e744298c700c451d220d9b6280dc4059b20576adbd68e",
     ]
 
     guard let value = checksums[fileName] else {

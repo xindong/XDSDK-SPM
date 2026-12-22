@@ -4,7 +4,7 @@
 
 ## 环境要求
 
-- `XDSDKCN`、`XDSDKDouYinGame` 最低支持 iOS 13.0+
+- `XDSDKCN`、`XDSDKTap`、`XDSDKTapPlus`、`XDSDKDouYinGame` 最低支持 iOS 13.0+
 - `XDSDKGlobal`、`XDSDKGlobalCrashlytics` 最低支持 iOS 15.0+
 - 仅支持真机，不支持 Simulator
 
@@ -26,21 +26,34 @@ https://gitcode.com/XDSDK/XDSDK-SPM.git
 
 Dependency Rule 建议按发布阶段选择：
 
-- 正式版本：选择 `Up to Next Major Version`，填入当前正式版本号，例如 `7.9.0`
-- RC / beta 验证：选择 `Exact Version`，填入完整版本号，例如 `7.9.0-rc.1`
+- 正式版本：选择 `Up to Next Major Version`，填入当前正式版本号，例如 `7.12.1`
+- RC / beta 验证：选择 `Exact Version`，填入完整版本号，例如 `7.12.1-rc.1`
 
-### 2. 选择 Product
+### 2. 选择一个主产品
 
-在 `Add Package` 的产品选择页面，按场景选择 Product 加到 App target；主 Product 均包含支付能力。
+**从 7.12.1 起，主产品不再附带 TapSDK。** 从旧版升级时，保留原来的主产品，并按下一节给 App target 补选 Tap 产品。即使游戏没有直接导入 Tap 模块，使用 TapTap 登录或 Tap 防沉迷也需要补选。
 
-| 场景 | Product |
-| --- | --- |
+| 场景 | 主产品（均含账号和支付） |
+|---|---|
 | 中国大陆 | `XDSDKCN` |
 | 海外 | `XDSDKGlobal` |
-| 海外 + Firebase Crashlytics | `XDSDKGlobalCrashlytics` |
-| 抖音小游戏附加能力（可选） | `XDSDKDouYinGame` |
+| 海外，含 Firebase Crashlytics | `XDSDKGlobalCrashlytics` |
 
-`XDSDKCN`、`XDSDKGlobal`、`XDSDKGlobalCrashlytics` 三者通常只选一个。`XDSDKDouYinGame` 是可选外挂能力，只在需要时额外添加。
+### 3. 按需添加 Tap 或抖音产品
+
+在 Xcode 的 Add Package 页面把需要的产品添加到同一个 App target。已接入的项目可以在 Target → General → Frameworks, Libraries, and Embedded Content 下点击 `+` 补选。
+
+| Tap 功能 | 额外选择的产品 | Swift 直接调用 Tap 接口时的导入 |
+|---|---|---|
+| 不使用 Tap | 无 | 无 |
+| 登录、合规、动态、事件等基础功能 | `XDSDKTap` | `import XDTapSDK4WrapperSDK` |
+| 基础功能、成就、云存档、UI 版好友 | `XDSDKTapPlus` | `import XDTapSDK4WrapperSDKPlus` |
+
+**需要 Tap 时，两个产品只选一个。** Plus 已包含标准版的全部功能，两者同时接入会加载重复的类。例如，国内游戏使用好友时选择 `XDSDKCN` 和 `XDSDKTapPlus`。海外游戏也可以搭配任一 Tap 产品。抖音小游戏按需额外选择 `XDSDKDouYinGame`。
+
+- 已使用成就或云存档的项目需要选 Plus，并将原有 Tap 模块导入改为上表中的 Plus 模块。Objective-C 入口头为 `#import <XDTapSDK4WrapperSDKPlus/XDTapSDK4WrapperSDKPlus.h>`，标准版沿用 `#import <XDTapSDK4WrapperSDK/XDTapSDK4WrapperSDK.h>`。公开类名和方法名保持不变。
+- 使用 Tap 时，在 `XDConfig.json` 中配置 `tapsdk.client_id`。下方脚本会注册登录和邀请回调所需的 `tt{client_id}` 和 `tds{client_id}`。不使用 Tap 时，移除不再使用的 Tap 配置，并确认登录和合规流程不依赖 Tap。
+- 好友聊天支持拍照和选图。启用时请在 App 的 `Info.plist` 中提供 `NSCameraUsageDescription` 和 `NSPhotoLibraryUsageDescription`。
 
 ## 配置 App Target
 
@@ -61,7 +74,7 @@ else
 fi
 ```
 
-脚本会读取 `XDConfig.json` 的 `region_type`：CN 复制 `CN` 资源，Global 复制 `Oversea` 资源，不再把另一地区资源一起打进 `.app`。TapSDK 的资源包已内置在 `XDTapSDK4WrapperSDK.framework` 中，不需要拷进 `.app`；脚本会删除旧版本拷进 `.app` 的 TapSDK 资源包。如果 App target 的 Copy Bundle Resources 里手动加过 `TapTap*Resource.bundle`，请一并移除。
+脚本会读取 `XDConfig.json` 的 `region_type`：CN 复制 `CN` 资源，Global 复制 `Oversea` 资源，不再把另一地区资源一起打进 `.app`。TapSDK 的资源包已内置在所选 Tap 产品的 framework 中，不需要拷进 `.app`；脚本会删除旧版本拷进 `.app` 的 TapSDK 资源包。如果 App target 的 Copy Bundle Resources 里手动加过 `TapTap*Resource.bundle`，请一并移除。
 
 要求：
 

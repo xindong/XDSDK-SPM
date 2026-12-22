@@ -193,7 +193,7 @@ copy_bundle_dir() {
 
 mkdir -p "$APP_RESOURCES_DIR"
 
-# TapSDK 资源包已内置在 XDTapSDK4WrapperSDK.framework 中，不再拷进 .app。
+# TapSDK 资源包已内置在所选 Tap 产品的 framework 中，不再拷进 .app。
 # TapSDK 优先读 App 主包里的同名资源包，旧版本拷进来的要清掉，否则会盖过 framework 里的新版本。
 for legacy_tap_bundle in TapTapAchievementResource TapTapComplianceResource TapTapLoginResource \
     TapTapMomentResource; do

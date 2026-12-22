@@ -135,7 +135,12 @@ def build_owner_entries(config, namespace=None):
     if non_empty(tap.get("client_id")):
         tap_query = "tapsdk" if cn else "tapiosdk"
         # taptap is required by XDGTapSDK4WrapperSDK's canOpenURL:taptap:// check
-        entries.append((tag("tap"), ["tt" + tap["client_id"]], [tap_query, "taptap"]))
+        # tds<client_id> receives TapTap friend invites (TapTapRelation); harmless when friends are unused
+        entries.append((
+            tag("tap"),
+            ["tt" + tap["client_id"], "tds" + tap["client_id"]],
+            [tap_query, "taptap"],
+        ))
 
     # Field names below mirror the snake_case keys consumed by XDConfigManager
     # / XDWeChatInfo / XDQQInfo / etc. — do NOT change to camelCase.
