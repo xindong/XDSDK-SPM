@@ -61,7 +61,7 @@ else
 fi
 ```
 
-脚本会读取 `XDConfig.json` 的 `region_type`：CN 复制通用 `TapSDK4` + `CN` 资源，Global 复制通用 `TapSDK4` + `Oversea` 资源，不再把另一地区资源一起打进 `.app`。
+脚本会读取 `XDConfig.json` 的 `region_type`：CN 复制 `CN` 资源，Global 复制 `Oversea` 资源，不再把另一地区资源一起打进 `.app`。TapSDK 的资源包已内置在 `XDTapSDK4WrapperSDK.framework` 中，不需要拷进 `.app`；脚本会删除旧版本拷进 `.app` 的 TapSDK 资源包。如果 App target 的 Copy Bundle Resources 里手动加过 `TapTap*Resource.bundle`，请一并移除。
 
 要求：
 

@@ -145,7 +145,7 @@ def build_owner_entries(config, namespace=None):
             entries.append((
                 tag("wechat"),
                 [wechat["app_id"]],
-                ["weixin", "weixinULAPI", "weixinURLParamsAPI"],
+                ["weixinULAPI", "weixinURLParamsAPI"],
             ))
 
         qq = config.get("qq") or {}
@@ -153,7 +153,10 @@ def build_owner_entries(config, namespace=None):
             entries.append((
                 tag("qq"),
                 ["tencent" + qq["app_id"]],
-                ["mqqopensdkapiV2", "mqq", "mqqapi", "tim", "mqqopensdknopasteboard"],
+                [
+                    "mqqopensdkapiV2", "mqq", "mqqapi", "tim", "mqqopensdknopasteboard",
+                    "mqqopensdknopasteboardios16", "mqqOpensdkSSoLogin",
+                ],
             ))
 
         weibo = config.get("weibo") or {}
@@ -201,12 +204,10 @@ def build_owner_entries(config, namespace=None):
             entries.append((tag("line"), ["line3rdp." + bundle_id], ["lineauth2"]))
 
         twitter = config.get("twitter") or {}
-        if non_empty(twitter.get("consumer_key")) and non_empty(twitter.get("consumer_secret")):
-            entries.append((
-                tag("twitter"),
-                ["tdsg.twitter." + twitter["consumer_key"]],
-                ["twitterauth"],
-            ))
+        if non_empty(twitter.get("client_id")):
+            # X 只走 OAuth 2.0：回调 xd{clientId}://oauth/x 由系统会话接收，不注册 URL Type；
+            # 只需 twitterauth 检测 X App。consumer_key / consumer_secret 已废弃，不再读取。
+            entries.append((tag("twitter"), [], ["twitterauth"]))
 
         google = config.get("google") or {}
         gid = google.get("CLIENT_ID")

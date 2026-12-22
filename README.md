@@ -61,7 +61,7 @@ else
 fi
 ```
 
-The script reads `region_type` from `XDConfig.json`: CN copies the common `TapSDK4` plus `CN` resources, while Global copies the common `TapSDK4` plus `Oversea` resources. Resources for the other region are no longer bundled into the `.app`.
+The script reads `region_type` from `XDConfig.json`: CN copies the `CN` resources, while Global copies the `Oversea` resources. Resources for the other region are no longer bundled into the `.app`. TapSDK resource bundles are embedded in `XDTapSDK4WrapperSDK.framework` and no longer need to be copied into the `.app`; the script removes TapSDK bundles that older versions copied there. If you manually added any `TapTap*Resource.bundle` to the App target's Copy Bundle Resources, remove them as well.
 
 Requirements:
 
